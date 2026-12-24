@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sri Arunchala Shiva Smart Wellness Center">
+    <title>Sri Arunchala Shiva Smart Wellness Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">
+        <h2>Sri Arunchala Shiva</h2>
+        <p>Smart Wellness Center</p>
+    </div>
+
+    <nav id="navigation">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="customer-login.html">Login</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="cart-button" onclick="toggleCart()">
+            🛒 Cart <span id="cart-count">0</span>
+        </button>
+
+        <button class="menu-toggle" onclick="toggleSideMenu()">
+            ☰
+        </button>
+    </div>
+</header>
+
+<!-- SIDE MENU -->
+<div id="side-menu-overlay" class="side-menu-overlay"
+     onclick="closeSideMenu()"></div>
+
+<aside id="side-menu" class="side-menu">
+
+    <div class="side-menu-header">
+        <div>
+            <h2>Sri Arunchala Shiva</h2>
+            <p>Smart Wellness Center</p>
+        </div>
+        <button onclick="closeSideMenu()">✕</button>
+    </div>
+
+    <nav class="side-menu-links">
+        <a href="#home" onclick="closeSideMenu()">🏠 Home</a>
+        <a href="#products" onclick="closeSideMenu()">🛍️ Shop</a>
+        <a href="#about" onclick="closeSideMenu()">ℹ️ About Us</a>
+        <a href="customer-login.html">👤 Login / Sign Up</a>
+        <a href="#orders" onclick="closeSideMenu()">📦 Orders</a>
+        <a href="#faq" onclick="closeSideMenu()">❓ FAQ</a>
+        <a href="#compliance" onclick="closeSideMenu()">📋 Compliance</a>
+        <a href="#contact" onclick="closeSideMenu()">📞 Contact</a>
+    </nav>
+
+    <div class="side-menu-divider"></div>
+
+    <div class="side-menu-footer">
+        <p>Welcome to Sri Arunchala Shiva!</p>
+        <a href="https://wa.me/919951611004"
+           target="_blank" rel="noopener">
+            Contact on WhatsApp
+        </a>
+    </div>
+</aside>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1 id="banner-title">Welcome to Sri Arunchala Shiva</h1>
+        <p id="banner-description">
+            Discover wellness products for your everyday lifestyle.
+        </p>
+        <a href="#products" class="hero-btn">Explore Products</a>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <div class="feature">
+        <span>🌿</span>
+        <h3>Wellness Products</h3>
+        <p>Explore our product collection</p>
+    </div>
+
+    <div class="feature">
+        <span>💚</span>
+        <h3>Customer Support</h3>
+        <p>We're here to help you</p>
+    </div>
+
+    <div class="feature">
+        <span>📦</span>
+        <h3>Easy Ordering</h3>
+        <p>Order conveniently through our website or WhatsApp</p>
+    </div>
+</section>
+
+<!-- PRODUCTS - EXISTING PRODUCT DATA IS IN script.js -->
+<section class="products-section" id="products">
+    <div class="section-heading">
+        <h2>Our Products</h2>
+        <p>Explore our wellness product collection</p>
+    </div>
+
+    <div class="category-buttons">
+        <button class="active" onclick="filterProducts('All', this)">
+            All Products
+        </button>
+        <button onclick="filterProducts('Prime Formulas', this)">
+            Prime Formulas
+        </button>
+        <button onclick="filterProducts('Health Care', this)">
+            Health Care
+        </button>
+        <button onclick="filterProducts('Women Care', this)">
+            Women Care
+        </button>
+        <button onclick="filterProducts('Kids Care', this)">
+            Kids Care
+        </button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+    <div class="about-content">
+        <h2>About Sri Arunchala Shiva</h2>
+        <p>
+            Welcome to Sri Arunchala Shiva Smart Wellness Center.
+            Explore our wellness product collection and contact us
+            for product information and ordering support.
+        </p>
+        <a href="#contact" class="about-btn">Contact Us</a>
+    </div>
+</section>
+
+<!-- ORDERS -->
+<section class="extra-section" id="orders">
+    <div class="section-heading">
+        <h2>My Orders 📦</h2>
+        <p>Need help with your order?</p>
+    </div>
+
+    <div class="extra-card">
+        <h3>Order Support</h3>
+        <p>
+            Contact our support team and share your order ID
+            to receive an update.
+        </p>
+        <a href="https://wa.me/919951611004?text=Hello%2C%20I%20need%20an%20update%20about%20my%20order."
+           target="_blank" rel="noopener">
+            Track My Order →
+        </a>
+        <p class="extra-note">
+            Personal order history will require customer account
+            and database integration.
+        </p>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="extra-section" id="faq">
+    <div class="section-heading">
+        <h2>Frequently Asked Questions ❓</h2>
+        <p>Find answers to common questions.</p>
+    </div>
+
+    <div class="extra-card faq-card">
+        <details>
+            <summary>How can I place an order?</summary>
+            <p>
+                Add products to your cart and select website order
+                or WhatsApp checkout.
+            </p>
+        </details>
+
+        <details>
+            <summary>How can I contact customer support?</summary>
+            <p>
+                Contact us through WhatsApp at 99516 11004.
+            </p>
+        </details>
+
+        <details>
+            <summary>How can I track my order?</summary>
+            <p>
+                Contact customer support with your order ID.
+            </p>
+        </details>
+
+        <details>
+            <summary>How can I create an account?</summary>
+            <p>
+                Visit our Login / Sign Up page.
+            </p>
+        </details>
+    </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="extra-section" id="compliance">
+    <div class="section-heading">
+        <h2>Compliance & Policies 📋</h2>
+        <p>Important product information.</p>
+    </div>
+
+    <div class="extra-card">
+        <h3>Product Information</h3>
+        <p>
+            Please read product packaging, ingredients,
+            directions and warnings before use.
+        </p>
+
+        <h3>Health Disclaimer</h3>
+        <p>
+            Product information is for general information only.
+            Products are not a substitute for prescribed treatment
+            or professional medical advice.
+        </p>
+
+        <h3>Customer Privacy</h3>
+        <p>
+            Customer information should be handled securely
+            and used only for appropriate business purposes.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+    <div class="section-heading">
+        <h2>Contact Us</h2>
+        <p>Get in touch with us for product details and orders.</p>
+    </div>
+
+    <div class="contact-cards">
+        <div class="contact-card">
+            <span>📱</span>
+            <h3>WhatsApp Support</h3>
+            <p>99516 11004</p>
+            <a href="https://wa.me/919951611004"
+               target="_blank" rel="noopener">
+                Chat Now →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <h3>Sri Arunchala Shiva Smart Wellness Center</h3>
+    <p>Thank you for visiting our website.</p>
+    <p>© 2026 Sri Arunchala Shiva. All rights reserved.</p>
+</footer>
+
+<!-- WHATSAPP -->
+<div class="whatsapp-float">
+    <a href="https://wa.me/919951611004"
+       target="_blank" rel="noopener">☎</a>
+</div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay"
+     onclick="toggleCart()"></div>
+
+<!-- CART SIDEBAR -->
+<aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Cart</h2>
+        <button onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+        <p>Your cart is empty.</p>
+    </div>
+
+    <div class="cart-footer">
+        <h3>Total: <span id="cart-total">₹0</span></h3>
+
+        <button class="checkout-btn" onclick="openOrderForm()">
+            Place Website Order
+        </button>
+
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">
+            Order on WhatsApp
+        </button>
+    </div>
+</aside>
+
+<!-- ORDER FORM -->
+<div class="order-modal" id="order-modal">
+    <div class="order-modal-content">
+
+        <div class="cart-header">
+            <h2>Customer Details</h2>
+            <button type="button" onclick="closeOrderForm()">✕</button>
+        </div>
+
+        <p>Please enter your details to place your order.</p>
+
+        <form id="website-order-form"
+              onsubmit="submitWebsiteOrder(event)">
+
+            <label for="customer-name">Full Name</label>
+            <input type="text" id="customer-name"
+                   name="customer_name"
+                   placeholder="Enter your full name"
+                   required maxlength="100">
+
+            <label for="customer-phone">Mobile Number</label>
+            <input type="tel" id="customer-phone"
+                   name="phone"
+                   placeholder="Enter your mobile number"
+                   pattern="[0-9]{10,15}" required>
+
+            <label for="customer-address">Delivery Address</label>
+            <textarea id="customer-address"
+                      name="address"
+                      placeholder="Enter your complete delivery address"
+                      rows="4" required></textarea>
+
+            <div id="order-message" role="status"></div>
+
+            <button type="submit" class="checkout-btn"
+                    id="place-order-button">
+                Confirm Order
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-navigation" aria-label="Mobile navigation">
+
+    <a href="#home" class="bottom-nav-item">
+        <span>🏠</span>
+        <small>Home</small>
+    </a>
+
+    <a href="#products" class="bottom-nav-item">
+        <span>🛍️</span>
+        <small>Categories</small>
+    </a>
+
+    <button type="button" class="bottom-nav-item"
+            onclick="toggleCart()">
+        <span>🛒</span>
+        <small>Cart</small>
+    </button>
+
+    <a href="#orders" class="bottom-nav-item">
+        <span>📦</span>
+        <small>Orders</small>
+    </a>
+
+    <a href="customer-login.html" class="bottom-nav-item">
+        <span>👤</span>
+        <small>Login</small>
+    </a>
+
+</nav>
+
+<script src="script.js"></script>
+
+</body>
+</html>
